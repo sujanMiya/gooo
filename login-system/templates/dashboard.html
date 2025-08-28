@@ -1,0 +1,35 @@
+<!-- templates/dashboard.html -->
+{{template "base.html" .}}
+{{define "title"}}Dashboard - Login System{{end}}
+{{define "content"}}
+<div class="max-w-4xl mx-auto">
+    <div class="bg-white rounded-lg shadow-md p-8">
+        <h1 class="text-3xl font-bold text-gray-800 mb-6">Welcome to your Dashboard, {{.Username}}!</h1>
+        
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-blue-50 p-6 rounded-lg">
+                <h3 class="text-xl font-semibold text-blue-800 mb-3">Account Information</h3>
+                <p class="text-gray-700"><strong>Username:</strong> {{.Username}}</p>
+                <p class="text-gray-700"><strong>Status:</strong> <span class="text-green-600">Active</span></p>
+            </div>
+            
+            <div class="bg-green-50 p-6 rounded-lg">
+                <h3 class="text-xl font-semibold text-green-800 mb-3">Quick Actions</h3>
+                <div class="space-y-2">
+                    <button class="block w-full text-left bg-white hover:bg-gray-50 p-3 rounded border transition duration-200">
+                        Update Profile
+                    </button>
+                    <button class="block w-full text-left bg-white hover:bg-gray-50 p-3 rounded border transition duration-200">
+                        Change Password
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-8 bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+            <h4 class="text-lg font-semibold text-yellow-800 mb-2">🎉 Success!</h4>
+            <p class="text-yellow-700">You have successfully logged in. This is your protected dashboard area.</p>
+        </div>
+    </div>
+</div>
+{{end}}

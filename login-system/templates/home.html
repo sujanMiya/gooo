@@ -1,0 +1,47 @@
+<!-- templates/home.html -->
+{{template "base.html" .}}
+{{define "title"}}Home - Login System{{end}}
+{{define "content"}}
+<div class="text-center">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-5xl font-bold text-gray-800 mb-6">Welcome to MyApp</h1>
+        <p class="text-xl text-gray-600 mb-8">A secure login system built with Go, PostgreSQL, and Tailwind CSS</p>
+        
+        {{if .IsLoggedIn}}
+            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg mb-6">
+                <p class="font-semibold">You are logged in as {{.Username}}!</p>
+            </div>
+            <a href="/dashboard" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-lg text-lg transition duration-200">
+                Go to Dashboard
+            </a>
+        {{else}}
+            <div class="space-x-4">
+                <a href="/login" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-lg text-lg transition duration-200">
+                    Login
+                </a>
+                <a href="/register" class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-lg text-lg transition duration-200">
+                    Register
+                </a>
+            </div>
+        {{end}}
+        
+        <div class="mt-12 grid md:grid-cols-3 gap-8">
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="text-blue-500 text-4xl mb-4">🔒</div>
+                <h3 class="text-xl font-semibold mb-2">Secure</h3>
+                <p class="text-gray-600">Password hashing with bcrypt and secure session management</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="text-green-500 text-4xl mb-4">⚡</div>
+                <h3 class="text-xl font-semibold mb-2">Fast</h3>
+                <p class="text-gray-600">Built with Go for high performance and PostgreSQL for reliable data storage</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="text-purple-500 text-4xl mb-4">🎨</div>
+                <h3 class="text-xl font-semibold mb-2">Modern</h3>
+                <p class="text-gray-600">Beautiful UI designed with Tailwind CSS</p>
+            </div>
+        </div>
+    </div>
+</div>
+{{end}}
